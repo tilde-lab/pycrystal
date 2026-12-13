@@ -16,7 +16,7 @@ The [CRYSTAL](http://www.crystal.unito.it) is an _ab initio_ solid state modelin
 
 All the popular versions of the CRYSTAL code are supported (CRYSTAL03, CRYSTAL06, CRYSTAL09, CRYSTAL14, and CRYSTAL17).
 
-The `pycrystal` was tested on about 20k in-house simulation logs for about 700 distinct materials systems, produced with the different CRYSTAL versions. Its development was initiated in 2009 by [Maxim Losev](https://github.com/mlosev) at the quantum chemistry chair, chemistry dept. of St. Petersburg State University (Russia) under supervision of Professor Robert Evarestov.
+The `pycrystal` was tested on about 20k in-house simulation logs for about 700 distinct materials systems, produced with the different CRYSTAL versions. Its development was initiated in 2009 by Maxim Losev at the quantum chemistry chair, chemistry dept. of St. Petersburg State University (Russia), under supervision of Professor Robert Evarestov.
 
 Installation
 ------
@@ -37,7 +37,7 @@ from pycrystal import CRYSTOUT
 try:
     sys.argv[1] and os.path.exists(sys.argv[1])
 except (IndexError, OSError):
-    sys.exit("USAGE: <script> <file>")
+    sys.exit("USAGE: <script> <logfile>")
 
 #CRYSTOUT.PERIODIC_LIMIT = 30
 
@@ -48,22 +48,16 @@ pprint(result.info)
 
 Mind `CRYSTOUT.PERIODIC_LIMIT` value which has to be fine-tuned while dealing with the molecules (e.g. saving them in the other formats).
 
-Also, for any basis set taken from [EMSL](https://bse.pnl.gov) in Gaussian'94 format:
+Also, for any basis set taken from [EMSL](https://www.basissetexchange.org) (formerly **bse.pnl.gov**) in Gaussian'94 format:
 
 ```python
-import os, sys
-
 from pycrystal import parse_bs
 
-try:
-    sys.argv[1] and os.path.exists(sys.argv[1])
-except (IndexError, OSError):
-    sys.exit("USAGE: <script> <file>")
-
-content = open(sys.argv[1]).read()
-for atom in parse_bs(content):
+for atom in parse_bs(gau_content):
     print(atom.crystal_input())
 ```
+
+This is partially duplicated with the [EMSL own CRYSTAL support](https://github.com/MolSSI-BSE/basis_set_exchange/blob/master/basis_set_exchange/writers/crystal.py).
 
 To deal with the CRYSTAL (University of Turin) online BS library:
 

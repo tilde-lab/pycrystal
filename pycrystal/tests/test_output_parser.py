@@ -1,12 +1,3 @@
-# ---------------------------------------------
-#
-# The file test_output_parser.py is part of the  pycrystal project.  
-# Copyright (c) 2019 Andrey Sobolev  
-# MIT License
-# See http://github.com/tilde-lab/pycrystal for details
-#
-# ---------------------------------------------
-
 
 import os
 import pytest

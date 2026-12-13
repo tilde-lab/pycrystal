@@ -3,7 +3,7 @@ from setuptools import setup
 
 setup(
     name='pycrystal',
-    version='1.1.1',
+    version='1.2.0',
     author='Evgeny Blokhin, Maxim Losev, Andrey Sobolev',
     author_email='support@tilde.pro',
     description='Utilities for ab initio modeling suite CRYSTAL',
@@ -19,7 +19,6 @@ setup(
         'Topic :: Software Development :: Libraries :: Python Modules',
         'License :: OSI Approved :: MIT License',
         'Programming Language :: Python :: 3',
-        'Programming Language :: Python :: 3.5',
         'Programming Language :: Python :: 3.6',
         'Programming Language :: Python :: 3.7',
         'Programming Language :: Python :: 3.8',
@@ -30,9 +29,9 @@ setup(
     packages=['pycrystal'],
     install_requires=[
         'ase',
-        'pyparsing',
+        'pyparsing>=3.0',
         'requests',
         'beautifulsoup4'
     ],
-    python_requires='>=3.5',
+    python_requires='>=3.6',
 )

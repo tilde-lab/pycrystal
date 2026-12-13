@@ -1,4 +1,6 @@
 numpy >= 1.16.6
 scipy >= 1.2.3
 ase >= 3.17.0
+pyparsing >= 3.0
+requests
 bs4
