@@ -47,7 +47,7 @@ class CRYSTOUT_Error(Exception):
 class CRYSTOUT(object):
     patterns = {
 
-        # struct & energy
+        # struct and energy
         'Etot': re.compile(r"\n\sTOTAL ENERGY\(.{2,3}\)\(.{2}\)\(.{3,4}\)\s(\S{20})\s{1,10}DE(?!.*\n\s"
                            r"TOTAL ENERGY\(.{2,3}\)\(.{2}\)\(.{3,4}\)\s)", re.DOTALL),
         'dEtot': re.compile(r"\sTOTAL ENERGY\(.{2,3}\)\(.{2}\)\(.{3,4}\).{21}\s{1,10}DE\s*[(AU)]*\s*"
@@ -64,7 +64,7 @@ class CRYSTOUT(object):
         'supmatrix': re.compile(r"EXPANSION MATRIX OF PRIMITIVE CELL(.+?)\sNUMBER OF ATOMS PER SUPERCELL",
                                 re.DOTALL),
 
-        # charges & magmoms
+        # charges and magmoms
         'charges': re.compile(r"ALPHA\+BETA ELECTRONS\n"
                               r"\sMULLIKEN POPULATION ANALYSIS(.+?)OVERLAP POPULATION CONDENSED TO ATOMS",
                               re.DOTALL),
@@ -74,7 +74,7 @@ class CRYSTOUT(object):
         'icharges': re.compile(r"\n\sATOMIC NUMBER(.{4}),\sNUCLEAR CHARGE(.{7}),"),
         'born_charges': re.compile(r"\n\sATOM(.*)DYNAMIC CHARGE(.*)"),
 
-        # scf & electrons
+        # scf and electrons
         'starting_ion': re.compile(r"\n OPTOPTOPTOPTOPT"),
         'scf_converge': re.compile(r" == SCF ENDED - CONVERGENCE ON ENERGY {6}E\(AU\)\s*"
                                    r"([-+\dE.]*)\s*CYCLES\s*([\d]*)", re.DOTALL),
@@ -121,7 +121,7 @@ class CRYSTOUT(object):
         't4': re.compile(r"\n\sRMS\sDISPLAC.(.+?)\n"),
         'version': re.compile(r"\s\s\s\s\sCRYSTAL\d{2}(.*)\*\n", re.DOTALL),
 
-        # thermodynamics & elastic
+        # thermodynamics and elastics
         'pv': re.compile(r"\n PV {12}:\s(.*)\n"),
         'ts': re.compile(r"\n TS {12}:\s(.*)\n"),
         'et': re.compile(r"\n ET {12}:\s(.*)\n"),
@@ -129,19 +129,19 @@ class CRYSTOUT(object):
         'entropy': re.compile(r"\n ENTROPY {7}:\s(.*)\n"),
         'C': re.compile(r"\n HEAT CAPACITY :\s(.*)\n"),
         'elastic_constants': re.compile(r" SYMMETRIZED ELASTIC CONSTANTS .*\n\n"
-                                        r" \| ([.\d\s]*) \|\n"
-                                        r" \| ([.\d\s]*) \|\n"
-                                        r" \| ([.\d\s]*) \|\n"
-                                        r" \| ([.\d\s]*) \|\n"
-                                        r" \| ([.\d\s]*) \|\n"
-                                        r" \| ([.\d\s]*) \|\n"),
+                                    r" \| ([-.\d\s]*) \|\n"
+                                    r" \| ([-.\d\s]*) \|\n"
+                                    r" \| ([-.\d\s]*) \|\n"
+                                    r" \| ([-.\d\s]*) \|\n"
+                                    r" \| ([-.\d\s]*) \|\n"
+                                    r" \| ([-.\d\s]*) \|\n"),
         'elastic_moduli': re.compile(r" ELASTIC MODULI .*\n\n"
-                                     r" \| ([-.\d\s]*) \|\n"
-                                     r" \| ([-.\d\s]*) \|\n"
-                                     r" \| ([-.\d\s]*) \|\n"
-                                     r" \| ([-.\d\s]*) \|\n"
-                                     r" \| ([-.\d\s]*) \|\n"
-                                     r" \| ([-.\d\s]*) \|\n"),
+                                    r" \| ([-.\d\s]*) \|\n"
+                                    r" \| ([-.\d\s]*) \|\n"
+                                    r" \| ([-.\d\s]*) \|\n"
+                                    r" \| ([-.\d\s]*) \|\n"
+                                    r" \| ([-.\d\s]*) \|\n"
+                                    r" \| ([-.\d\s]*) \|\n"),
         'effective_moduli': re.compile(r"K_V\s*G_V.*\n\n([-.\d\s*]*)"),
     }
 

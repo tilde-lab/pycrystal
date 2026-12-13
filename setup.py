@@ -3,7 +3,7 @@ from setuptools import setup
 
 setup(
     name='pycrystal',
-    version='1.1.0',
+    version='1.1.1',
     author='Evgeny Blokhin, Maxim Losev, Andrey Sobolev',
     author_email='support@tilde.pro',
     description='Utilities for ab initio modeling suite CRYSTAL',
