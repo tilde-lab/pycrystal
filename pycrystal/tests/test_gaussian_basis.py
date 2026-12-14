@@ -137,6 +137,96 @@ def test_gaussian_input_roundtrip():
     assert molybdenum2.crystal_input() == molybdenum.crystal_input()
 
 
+def parse_oxygen():
+    """The def2-TZVP oxygen basis set of all the tests of the optimization marking"""
+    text = read_fixture('bse_def2tzvp_O_Mo.g94').split('****')[0] + '****\n'
+    oxygen, = parse_bs(text)
+    return oxygen
+
+
+def test_mark4opt_emission():
+    """Marked exponents are emitted as the @<exponent:step> directives"""
+    oxygen = parse_oxygen()
+    oxygen.basis.mark4opt(cutoff=0.5, limit=0.01)
+
+    output = oxygen.crystal_input()
+    assert output.count('@<') == 3  # the exponents below the cutoff of 0.5
+    assert '@<0.4647474099:0.01000>      1.000000000000' in output
+    assert '@<0.1850453636:0.01000>      1.000000000000' in output
+    assert '@<0.1747842127:0.01000>      0.244460696630' in output
+    # the exponents above the cutoff are emitted plainly
+    assert '      0.529351179430' in output
+    assert '@<0.5293511794' not in output
+
+
+def test_mark4opt_values():
+    """Marking by values emits @<exponent> without a step, sp coefficients follow"""
+    carbon, = parse_bs(read_fixture('bse_631g_C.g94'))
+    carbon.basis.mark4opt(values=[0.1687144])
+
+    output = carbon.crystal_input()
+    assert output.count('@<') == 1
+    assert '     @<0.1687144000>      1.000000000000      1.000000000000' in output
+    assert '@<0.1687144000:' not in output  # no step limit was given
+
+
+def test_unmark_and_undo():
+    """Unmarking clears the directives, undo reverts one operation at a time"""
+    oxygen = parse_oxygen()
+    plain = oxygen.crystal_input()
+
+    oxygen.basis.mark4opt(cutoff=0.5, limit=0.01)
+    assert '@<' in oxygen.crystal_input()
+
+    oxygen.basis.undo()
+    assert oxygen.crystal_input() == plain  # the marking is reverted
+
+    oxygen.basis.mark4opt(cutoff=0.5, limit=0.01)
+    oxygen.basis.unmark()
+    assert '@<' not in oxygen.crystal_input()
+
+    oxygen.basis.undo()
+    assert '@<' in oxygen.crystal_input()  # the unmarking is reverted
+
+
+def test_sticky_step_limit():
+    """The step limit persists across unmarking and re-marking without one"""
+    oxygen = parse_oxygen()
+    oxygen.basis.mark4opt(cutoff=0.5, limit=0.01)
+    oxygen.basis.unmark()
+    oxygen.basis.mark4opt(cutoff=0.5)  # no step limit this time
+
+    output = oxygen.crystal_input()
+    assert output.count('@<') == 3
+    assert '@<0.4647474099:0.01000>' in output  # the step is still there
+
+
+def test_add4opt_marking_pipeline():
+    """New diffuse shells carry the step limit seeded by add4opt when marked"""
+    oxygen = parse_oxygen()
+    oxygen.basis.decontract()
+    oxygen.basis.add4opt(down=True, n=1, lim=0.001)
+    oxygen.basis.mark4opt(cutoff=1.0)
+
+    output = oxygen.crystal_input()
+    assert '@<0.3225000000:0.00100>' in output  # the new d shell
+    assert '@<0.7140000000:0.00100>' in output  # the new f shell
+    assert '@<0.6450000000>' in output  # an original shell marked without a step
+    assert output.count('@<') == 7
+
+
+def test_marks_do_not_leak_into_gaussian_input():
+    """The Gaussian94 output is unaffected by the marks and round trips"""
+    oxygen = parse_oxygen()
+    oxygen.basis.mark4opt(cutoff=1.0, limit=0.01)
+
+    gaussian = oxygen.gaussian_input()
+    assert '@<' not in gaussian
+
+    oxygen2, = parse_bs(gaussian)
+    assert '@<' not in oxygen2.crystal_input()
+
+
 def test_download_bse():
     """Live download from the Basis Set Exchange"""
     pytest.importorskip('requests')
