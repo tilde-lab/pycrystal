@@ -41,7 +41,7 @@ gracefully; exit code 1 means real mismatches):
 ## Code conventions
 
 - `%` string formatting, no f-strings; 4-space indentation
-- user input and data errors are raised as asserts with `Oops!`-style messages
+- user input and data errors can be raised as asserts
 - `logger = logging.getLogger(__name__)` at the module level, never `logging.basicConfig`
 - the `__init__` docstrings enumerate the parameters as `- name - description`
 - pyparsing 3 API only (`parse_string`, `set_parse_action`, `one_of`), raw strings for the regular expressions
